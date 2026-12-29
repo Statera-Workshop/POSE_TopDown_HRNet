@@ -1,0 +1,32 @@
+{
+  "model": "po_hrnet_s781",
+  "group": "POSE",
+  "stage": "S-train",
+  "metric": "PCK_0.1",
+  "value": 0.9995493292808533,
+  "baseline": 0.6138822436332703,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.8139
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-30 00:54:35",
+  "extra": {
+    "params": 3039981,
+    "data": "synthetic articulated figures",
+    "light_reimplementation": true,
+    "seed": 781,
+    "bs": 32,
+    "train_min": 2.5,
+    "pck_005": 0.9992488622665405,
+    "mean_pose_pck": 0.6138822436332703,
+    "peak_vram_gb": 0.4,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 3.487649720921181,
+  "last10_loss": 0.0057917266740696504,
+  "steps": 8000,
+  "gpu_h": 0.041,
+  "end": "2026-12-30 00:57:03"
+}
