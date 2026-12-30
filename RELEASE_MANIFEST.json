@@ -1,9 +1,9 @@
 {
   "assets": [
     {
-      "file": "po_hrnet_model.pth",
-      "run": "po_hrnet",
-      "sha256": "d1d58058ff073b46fdfa7d7b766f7c665bfe673c4dfc3c59e3ffa06ffd1faa07",
+      "file": "po_hrnet_v2_model.pth",
+      "run": "po_hrnet_v2",
+      "sha256": "ee9fda7db9587b6b804c0840909c447ade2da185cddfa1660de7b3b9af49053f",
       "mb": 12.3
     }
   ]

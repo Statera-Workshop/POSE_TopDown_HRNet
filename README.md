@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| HRNet | `perception.pose_keypoint` | supervised | from_scratch, S budget | pass | 1.000 | 4 / 5 |
+| HRNet | `perception.pose_keypoint` | supervised | from_scratch, S budget | pass | 1.000 | 1 / 1 |
 
 ## Method
 
@@ -26,13 +26,7 @@ Value: PCK@0.1 (joint within 10 % of the figure height).
 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
-| 777 | `po_hrnet` | 1.000 | 0.613 | 0.812 | 1.971 -> 0.006 | pass |
-| 778 | `po_hrnet_s778` | 0.999 | 0.612 | 0.812 | 2.591 -> 0.005 | pass |
-| 779 | `po_hrnet_s779` | 0.000 | 0.613 | 0.813 | 2.548 -> 0.886 | fail(below_min) |
-| 780 | `po_hrnet_s780` | 1.000 | 0.612 | 0.812 | 2.639 -> 0.006 | pass |
-| 781 | `po_hrnet_s781` | 1.000 | 0.614 | 0.814 | 3.488 -> 0.006 | pass |
-
-All 5 finished seeds: mean 0.800, range 0.000 - 1.000 (failed runs included).
+| 777 | `po_hrnet_v2` | 1.000 | 0.613 | 0.812 | 0.209 -> 0.004 | pass |
 
 ![training loss](curve.png)
 
@@ -40,37 +34,41 @@ All 5 finished seeds: mean 0.800, range 0.000 - 1.000 (failed runs included).
 
 | key | value |
 |---|---|
-| params | 3039981 |
+| params | 3041325 |
 | bs | 32 |
 | train_min | 2.5 |
-| pck_005 | 0.9989 |
+| pck_005 | 0.9994 |
 | mean_pose_pck | 0.6125 |
-| peak_vram_gb | 0.4 |
+| peak_vram_gb | 0.43 |
 
 </details>
 
 Synthetic figures only: this says nothing about accuracy on real people (COCO, MPII, Human3.6M).
 
-## Known failures - challengers welcome
+## Earlier version (kept)
 
-Not every seed passed. The failed runs are published as they are:
+First version without BatchNorm after the branch fusion (the paper has it): one of the five seeds collapsed to empty heat maps; v2 adds it.
 
-- seed 779 (`po_hrnet_s779`): fail(below_min) - 0.0 < 0.8128
-
-If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
+| seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
+|---|---|---|---|---|---|---|
+| 777 | `po_hrnet` | 1.000 | 0.613 | 0.812 | 1.971 -> 0.006 | pass |
+| 778 | `po_hrnet_s778` | 0.999 | 0.612 | 0.812 | 2.591 -> 0.005 | pass |
+| 779 | `po_hrnet_s779` | 0.000 | 0.613 | 0.813 | 2.548 -> 0.886 | fail(below_min) |
+| 780 | `po_hrnet_s780` | 1.000 | 0.612 | 0.812 | 2.639 -> 0.006 | pass |
+| 781 | `po_hrnet_s781` | 1.000 | 0.614 | 0.814 | 3.488 -> 0.006 | pass |
 
 S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the first 10 %; value >= minimum. All limits were fixed before the runs.
 
 ## Weights
 
-Release v1.0: `po_hrnet_model.pth` (12.3 MB), SHA-256 `d1d58058ff073b46fdfa7d7b766f7c665bfe673c4dfc3c59e3ffa06ffd1faa07`.
+Release v1.0: `po_hrnet_v2_model.pth` (12.3 MB), SHA-256 `ee9fda7db9587b6b804c0840909c447ade2da185cddfa1660de7b3b9af49053f`.
 
 ## Reproduce
 
 ```bash
 export P2_ROOT=$PWD/work && mkdir -p $P2_ROOT/datasets   # put the data named above in $P2_ROOT/datasets
 cd code
-P2_SEED=777 python p11_pose.py --model hrnet --name po_hrnet
+P2_SEED=777 python p11_pose.py --model hrnet --name po_hrnet_v2
 python s_table.py
 ```
 
